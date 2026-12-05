@@ -1,0 +1,6 @@
+{
+  "name": "TokoKita: Spatial QR Menu & Order",
+  "description": "Sistem pemesanan menu kafe/restoran TokoKita via QR Code HP tamu (Bayar di Kasir) dengan KDS Dapur dan Dashboard Kasir/Admin berbasis SQLite lokal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

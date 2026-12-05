@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --ink: #1C1917;
+  --ink-muted: #57534E;
+  --accent: #9A3412;
+  --room: url("/src/assets/images/dining_bistro_room_1795105688512.jpg");
+  --tray: url("/src/assets/images/empty_oak_tray_1795105691074.jpg");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #E8E1D6;
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-serif-display {
+  font-family: var(--serif);
+}
+
+.glass {
+  background: linear-gradient(155deg, rgba(255, 253, 249, .86), rgba(246, 241, 233, .72) 52%, rgba(252, 249, 244, .82));
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, .78);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .88),
+    inset 0 -1px 0 rgba(28, 25, 23, .06),
+    0 20px 48px -22px rgba(28, 25, 23, .26);
+}
+
+.room-backdrop {
+  position: fixed;
+  inset: -3%;
+  z-index: 0;
+  background: var(--room) center / cover no-repeat;
+  filter: blur(4px) saturate(1.04);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.room-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(85% 75% at 50% 42%, rgba(255, 251, 244, .28), rgba(28, 22, 16, .34));
+}
+
+.oak-tray {
+  background-image: var(--tray);
+  background-repeat: no-repeat;
+  background-size: 153% 152%;
+  background-position: 49.8% 49.6%;
+  box-shadow:
+    0 28px 56px -16px rgba(28, 22, 16, .48),
+    0 10px 22px -10px rgba(28, 22, 16, .28),
+    inset 0 1px 0 rgba(255, 255, 255, .36),
+    inset 0 -3px 10px rgba(28, 20, 12, .32);
+}
+
+.plate-disc-shadow {
+  box-shadow:
+    0 12px 24px -6px rgba(28, 22, 16, .42),
+    0 4px 10px -2px rgba(28, 22, 16, .22);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes plateScanReveal {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes plateScanLine {
+  0% {
+    top: 0%;
+    opacity: 0;
+    transform: scaleX(.25);
+  }
+  12% {
+    top: 10%;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  88% {
+    top: 90%;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: scaleX(.25);
+  }
+}
+
+.animate-plate-reveal {
+  animation: plateScanReveal 0.78s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+.animate-plate-scanline {
+  animation: plateScanLine 0.78s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
